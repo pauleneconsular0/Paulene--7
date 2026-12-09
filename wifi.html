@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paulene | WiFi Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #fffafa;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #3d3034;
+        }
+
+        .wifi-card {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            border: 1px solid #eadcdf;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(91, 55, 67, 0.08);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 12px;
+            border-radius: 15px;
+            background: #d98da8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #352b2f;
+            font-size: 23px;
+        }
+
+        .subtitle {
+            color: #86767b;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        label {
+            display: block;
+            color: #3d3034;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 16px 0 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #eadcdf;
+            border-radius: 9px;
+            background: #fff5f8;
+            outline: none;
+            font-size: 13px;
+        }
+
+        input:focus {
+            border-color: #d98da8;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #d98da8;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #b96786;
+        }
+
+        .note {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 9px;
+            background: #fff5f8;
+            color: #86767b;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="wifi-card">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <h1>WiFi Manager</h1>
+            <p class="subtitle">PAULENE ACTIVITY 7</p>
+        </div>
+
+        <form action="/save" method="POST">
+
+            <label for="ssid">WiFi Network Name (SSID)</label>
+            <input
+                type="text"
+                id="ssid"
+                name="ssid"
+                placeholder="Enter WiFi name"
+                maxlength="32"
+                required
+            >
+
+            <label for="password">WiFi Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter WiFi password"
+                maxlength="63"
+            >
+
+            <button type="submit">Save WiFi Settings</button>
+        </form>
+
+        <div class="note">
+            After saving your WiFi credentials, the ESP32 will
+            restart and connect to your selected network.
+            Check the Arduino Serial Monitor for the new
+            Dashboard IP address.
+        </div>
+
+    </main>
+</body>
+</html>
