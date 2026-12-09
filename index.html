@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Paulene | Activity 7</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script type="module" src="app.js"></script>
+</head>
+
+<body>
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="main-header">
+
+        <div class="header-content">
+
+            <div class="brand">
+                <div class="brand-icon">P</div>
+
+                <div>
+                    <h1>PAULENE</h1>
+                    <p>SMART ENVIRONMENT MONITORING</p>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#led-controls">LED Controls</a>
+                <a href="#sensor-history">History</a>
+                <a href="/wifi">WiFi Settings</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="container">
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="welcome-section">
+
+            <div>
+                <p class="eyebrow">ACTIVITY 7</p>
+
+                <h2>Environment Monitoring Dashboard</h2>
+
+                <p class="welcome-description">
+                    Monitor temperature, humidity, and motion
+                    while controlling your LEDs remotely.
+                </p>
+            </div>
+
+            <div class="datetime-card">
+                <span class="datetime-label">PHILIPPINE DATE & TIME</span>
+                <strong id="currentDateTime">Loading...</strong>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CONNECTION STATUS
+        ====================================== -->
+
+        <section class="connection-section">
+
+            <div class="connection-indicator">
+
+                <span id="connectionDot"
+                      class="connection-dot disconnected">
+                </span>
+
+                <span id="connectionText">
+                    Connecting...
+                </span>
+
+            </div>
+
+            <span class="connection-label">
+                Firebase Database Connection
+            </span>
+
+        </section>
+
+
+        <!-- =====================================
+             DASHBOARD SUMMARY
+        ====================================== -->
+
+        <section id="dashboard">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">LIVE MONITORING</p>
+                    <h2>Sensor Overview</h2>
+                </div>
+            </div>
+
+
+            <div class="summary-grid">
+
+                <!-- TEMPERATURE -->
+
+                <div class="summary-card temperature-card">
+
+                    <div class="summary-top">
+                        <span class="summary-icon">🌡️</span>
+                        <span class="summary-label">TEMPERATURE</span>
+                    </div>
+
+                    <h3 id="temperatureValue">--</h3>
+
+                    <p>Current Temperature</p>
+
+                </div>
+
+
+                <!-- HUMIDITY -->
+
+                <div class="summary-card humidity-card">
+
+                    <div class="summary-top">
+                        <span class="summary-icon">💧</span>
+                        <span class="summary-label">HUMIDITY</span>
+                    </div>
+
+                    <h3 id="humidityValue">--</h3>
+
+                    <p>Current Humidity</p>
+
+                </div>
+
+
+                <!-- RECORDS -->
+
+                <div class="summary-card records-card">
+
+                    <div class="summary-top">
+                        <span class="summary-icon">📊</span>
+                        <span class="summary-label">TOTAL RECORDS</span>
+                    </div>
+
+                    <h3 id="totalRecords">0</h3>
+
+                    <p>Stored Sensor Readings</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SENSOR GRAPH
+        ====================================== -->
+
+        <section class="content-card graph-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">DATA VISUALIZATION</p>
+                    <h2>Temperature & Humidity Graph</h2>
+                </div>
+
+                <div class="date-filter">
+                    <label for="graphDate">Select Date</label>
+                    <input type="date" id="graphDate">
+                </div>
+
+            </div>
+
+            <div class="chart-container">
+                <canvas id="sensorChart"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             LED AND PIR CONTROLS
+        ====================================== -->
+
+        <section id="led-controls">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">DEVICE MANAGEMENT</p>
+                    <h2>LED & Motion Control</h2>
+                </div>
+
+            </div>
+
+
+            <div class="device-grid">
+
+                <!-- LED 1 -->
+
+                <div class="device-card">
+
+                    <div class="device-top">
+
+                        <div class="device-icon">💡</div>
+
+                        <div>
+                            <h3>LED 1</h3>
+                            <p>GPIO 25</p>
+                        </div>
+
+                    </div>
+
+                    <div class="device-status-row">
+                        <span>Actual LED Status</span>
+
+                        <strong id="led1Status"
+                                class="status-off">
+                            OFF
+                        </strong>
+                    </div>
+
+                    <button id="led1Button"
+                            class="control-button">
+                        Turn ON LED 1
+                    </button>
+
+                </div>
+
+
+                <!-- LED 2 -->
+
+                <div class="device-card">
+
+                    <div class="device-top">
+
+                        <div class="device-icon">💡</div>
+
+                        <div>
+                            <h3>LED 2</h3>
+                            <p>GPIO 26</p>
+                        </div>
+
+                    </div>
+
+                    <div class="device-status-row">
+                        <span>Actual LED Status</span>
+
+                        <strong id="led2Status"
+                                class="status-off">
+                            OFF
+                        </strong>
+                    </div>
+
+                    <button id="led2Button"
+                            class="control-button">
+                        Turn ON LED 2
+                    </button>
+
+                </div>
+
+
+                <!-- PIR SENSOR -->
+
+                <div class="device-card motion-card">
+
+                    <div class="device-top">
+
+                        <div class="device-icon">🚶</div>
+
+                        <div>
+                            <h3>PIR Motion Sensor</h3>
+                            <p>GPIO 27</p>
+                        </div>
+
+                    </div>
+
+                    <div class="device-status-row">
+                        <span>Motion Status</span>
+
+                        <strong id="motionStatus"
+                                class="status-off">
+                            NO MOTION
+                        </strong>
+                    </div>
+
+                    <div class="motion-description">
+                        When motion is detected, both LEDs will
+                        automatically turn ON.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p id="ledMessage" class="control-message"></p>
+
+        </section>
+
+
+        <!-- =====================================
+             SENSOR HISTORY
+        ====================================== -->
+
+        <section id="sensor-history"
+                 class="content-card history-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">SAVED SENSOR DATA</p>
+                    <h2>Sensor History</h2>
+                </div>
+
+                <div class="date-filter">
+                    <label for="historyDate">Select Date</label>
+                    <input type="date" id="historyDate">
+                </div>
+
+            </div>
+
+
+            <button id="toggleHistory"
+                    class="secondary-button">
+                Hide History
+            </button>
+
+
+            <div id="historyContent">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>TIME</th>
+                                <th>TEMPERATURE</th>
+                                <th>HUMIDITY</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTable">
+
+                            <tr>
+                                <td colspan="3"
+                                    class="empty-history">
+                                    Waiting for sensor records...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <footer class="footer">
+
+            <p>PAULENE | ACTIVITY 7</p>
+
+            <span>
+                ESP32 • DHT11 • PIR • Firebase Realtime Database
+            </span>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>
